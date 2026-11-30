@@ -1,0 +1,16 @@
+{
+  "name": "don-transportation-services",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Don Transportation Services website and enquiry mail handler",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.2"
+  }
+}

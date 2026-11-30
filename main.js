@@ -30,26 +30,40 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// Contact form — redirect to WhatsApp with message
-function handleSubmit(e) {
+// Send contact enquiries through the server so SMTP credentials stay private.
+async function handleSubmit(e) {
   e.preventDefault();
   const form = e.target;
-  const name = form.name.value.trim();
-  const phone = form.phone.value.trim();
-  const service = form.service.value;
-  const message = form.message.value.trim();
-
-  const text = encodeURIComponent(
-    `Hello Don Transportation Services!\n\nName: ${name}\nPhone: ${phone}\nService: ${service}${message ? '\nMessage: ' + message : ''}`
-  );
-
-  window.open(`https://wa.me/27617953186?text=${text}`, '_blank', 'noopener,noreferrer');
-
   const successEl = document.getElementById('form-success');
-  successEl.style.display = 'block';
-  form.reset();
+  const errorEl = document.getElementById('form-error');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalButtonText = submitButton.textContent;
+  const formData = new FormData(form);
 
-  setTimeout(() => { successEl.style.display = 'none'; }, 6000);
+  successEl.style.display = 'none';
+  errorEl.style.display = 'none';
+  submitButton.disabled = true;
+  submitButton.textContent = 'Sending…';
+
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(formData.entries())),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || 'Unable to send your enquiry.');
+
+    successEl.textContent = result.message;
+    successEl.style.display = 'block';
+    form.reset();
+  } catch (error) {
+    errorEl.textContent = error.message || 'We could not send your enquiry right now. Please call or WhatsApp us instead.';
+    errorEl.style.display = 'block';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+  }
 }
 
 // Fade-in animation on scroll

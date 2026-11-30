@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap-grid.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -15,19 +16,8 @@
   <!-- NAV -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#hero" class="brand">
-        <div class="logo-mark">
-          <svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true">
-            <circle cx="30" cy="30" r="28" fill="#0a0a0a" stroke="#C9A227" stroke-width="2"/>
-            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-                  font-family="Montserrat, sans-serif" font-weight="900"
-                  font-size="22" fill="#C9A227">TD</text>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">THE DON</span>
-          <span class="brand-sub">Transportation Services</span>
-        </div>
+      <a href="#hero" class="brand" aria-label="The Don Transportation Services home">
+        <img class="brand-logo" src="branding/T%26D%20Transportation%20Services%20Logo.png" alt="The Don Transportation Services">
       </a>
       <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleNav()">
         <span></span><span></span><span></span>
@@ -43,30 +33,27 @@
   </header>
 
   <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-bg-overlay"></div>
+  <section class="hero fleet-hero" id="hero" aria-labelledby="hero-heading">
+    <picture class="fleet-hero-picture">
+      <source media="(max-width: 767px)" srcset="branding/fleet-hero-960.webp">
+      <img src="branding/fleet-hero-1672.webp" width="1672" height="941" alt="" fetchpriority="high">
+    </picture>
+    <div class="hero-bg-overlay" aria-hidden="true"></div>
     <div class="container hero-content">
-      <div class="hero-badge">EST 2024</div>
-      <h1 class="hero-title">
-        <span class="gold">THE DON</span><br/>
-        TRANSPORTATION<br/>
-        <span class="hero-pty">SERVICES <span class="gold">(Pty)Ltd</span></span>
-      </h1>
-      <p class="hero-tagline">"Prestigious service delivery at its best"</p>
-      <div class="hero-actions">
-        <a href="tel:0617953186" class="btn btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3.09 4.18 2 2 0 0 1 5.06 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L9.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 23 17z"/></svg>
-          Call 061 795 3186
-        </a>
-        <a href="https://wa.me/27617953186" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.855L0 24l6.335-1.508A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.663-.493-5.197-1.357l-.372-.22-3.762.895.953-3.67-.24-.385A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-          WhatsApp Us
-        </a>
+      <div class="row">
+        <div class="col-12 col-md-8 col-lg-6">
+          <p class="fleet-eyebrow">THE DON TRANSPORTATION SERVICES · EST. 2024</p>
+          <h1 id="hero-heading" class="hero-title">Every journey.<br><span>Handled with care.</span></h1>
+          <p class="hero-tagline">Professional transportation and dependable delivery, with your peace of mind at the heart of every trip.</p>
+          <div class="hero-actions">
+            <!-- Replace this enquiry link with the booking entry point when booking is available. -->
+            <a href="#contact" class="btn fleet-primary" data-booking-cta>Enquire about a trip <span aria-hidden="true">↗</span></a>
+            <a href="https://wa.me/27617953186" target="_blank" rel="noopener noreferrer" class="btn fleet-secondary">WhatsApp us</a>
+          </div>
+          <a class="fleet-phone" href="tel:0617953186">Prefer to call? <strong>061 795 3186</strong></a>
+          <p class="fleet-promise">Your delivery. Our priority. Your satisfaction.</p>
+        </div>
       </div>
-      <p class="hero-motto">YOUR DELIVERY &bull; OUR PRIORITY &bull; YOUR SATISFACTION</p>
-    </div>
-    <div class="scroll-hint">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
   </section>
 
@@ -159,16 +146,7 @@
         </div>
         <div class="why-us-visual">
           <div class="badge-large">
-            <svg viewBox="0 0 120 120" width="180" height="180">
-              <circle cx="60" cy="60" r="58" fill="#0a0a0a" stroke="#C9A227" stroke-width="3"/>
-              <circle cx="60" cy="60" r="50" fill="none" stroke="#C9A227" stroke-width="1" stroke-dasharray="4 4"/>
-              <text x="50%" y="42%" text-anchor="middle" dominant-baseline="middle"
-                    font-family="Montserrat,sans-serif" font-weight="900" font-size="11" fill="#C9A227">WE DELIVER</text>
-              <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle"
-                    font-family="Montserrat,sans-serif" font-weight="900" font-size="11" fill="#fff">MORE THAN</text>
-              <text x="50%" y="68%" text-anchor="middle" dominant-baseline="middle"
-                    font-family="Montserrat,sans-serif" font-weight="900" font-size="11" fill="#C9A227">JUST GOODS</text>
-            </svg>
+            <img class="why-us-brand-image" src="branding/Screenshot%202026-11-30%20161416.png" alt="The Don Transportation Services delivery truck and service commitments">
           </div>
           <div class="stats-grid">
             <div class="stat">
@@ -223,12 +201,13 @@
             </div>
             <div>
               <h4>Email</h4>
-              <a href="mailto:thedonshuttleservices@gmail.com">thedonshuttleservices@gmail.com</a>
+              <a href="mailto:info@thedontransportationservices.co.za">info@thedontransportationservices.co.za</a>
             </div>
           </div>
+          <img class="contact-brand-image" src="branding/Screenshot%202026-11-30%20143149.png" alt="The Don Shuttle Services logo">
         </div>
 
-        <form class="contact-form" onsubmit="handleSubmit(event)">
+        <form class="contact-form" id="contact-form" onsubmit="handleSubmit(event)">
           <div class="form-group">
             <label for="name">Full Name</label>
             <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name" />
@@ -255,8 +234,11 @@
             <textarea id="message" name="message" rows="4" placeholder="Tell us about your delivery needs..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-          <div id="form-success" class="form-success" style="display:none;">
-            Thank you! We'll contact you shortly.
+          <div id="form-success" class="form-success" role="status" aria-live="polite" style="display:none;">
+            Your enquiry has been sent. The Don team will be in touch shortly.
+          </div>
+          <div id="form-error" class="form-error" role="alert" aria-live="assertive" style="display:none;">
+            We could not send your enquiry right now. Please call or WhatsApp us instead.
           </div>
         </form>
       </div>
@@ -267,12 +249,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <svg viewBox="0 0 60 60" width="44" height="44" aria-hidden="true">
-          <circle cx="30" cy="30" r="28" fill="#0a0a0a" stroke="#C9A227" stroke-width="2"/>
-          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-                font-family="Montserrat, sans-serif" font-weight="900"
-                font-size="22" fill="#C9A227">TD</text>
-        </svg>
+        <img class="footer-logo" src="branding/T%26D%20Transportation%20Services%20Logo.png" alt="The Don Transportation Services logo">
         <div>
           <p class="footer-name">The Don Transportation Services (Pty)Ltd</p>
           <p class="footer-motto">YOUR DELIVERY &bull; OUR PRIORITY &bull; YOUR SATISFACTION</p>

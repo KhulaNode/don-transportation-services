@@ -1,11 +1,13 @@
-FROM nginx:alpine
+FROM node:22-alpine
 
-# Copy site files into nginx web root
-COPY index.html /usr/share/nginx/html/index.html
-COPY style.css /usr/share/nginx/html/style.css
-COPY main.js /usr/share/nginx/html/main.js
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+ENV NODE_ENV=production
+WORKDIR /app
 
-EXPOSE 80
+COPY package*.json ./
+RUN npm ci --omit=dev
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY index.html style.css main.js server.js ./
+COPY branding/ ./branding/
+
+EXPOSE 3000
+CMD ["node", "server.js"]

@@ -123,30 +123,14 @@ img { max-width: 100%; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   text-decoration: none;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.brand-name {
-  font-family: var(--font-heading);
-  font-weight: 900;
-  font-size: 1.1rem;
-  color: var(--gold);
-  letter-spacing: 1px;
-}
-
-.brand-sub {
-  font-family: var(--font-heading);
-  font-size: 0.65rem;
-  color: var(--grey);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+.brand-logo {
+  display: block;
+  width: 136px;
+  height: 91px;
+  object-fit: contain;
 }
 
 .nav-links {
@@ -646,13 +630,28 @@ img { max-width: 100%; }
 .form-group textarea { resize: vertical; min-height: 100px; }
 
 .form-success {
-  background: rgba(37,211,102,0.1);
-  border: 1px solid #25D366;
-  color: #25D366;
+  background: #eef8f0;
+  border: 1px solid #74b881;
+  color: #176b2d;
   border-radius: var(--radius);
   padding: 0.75rem 1rem;
   font-size: 0.9rem;
   text-align: center;
+}
+
+.form-error {
+  background: #fff2f0;
+  border: 1px solid #d98b82;
+  color: #8a2e24;
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
 /* ===========================
@@ -756,6 +755,11 @@ img { max-width: 100%; }
     position: relative;
   }
 
+  .brand-logo {
+    width: 102px;
+    height: 68px;
+  }
+
   .hero-actions {
     flex-direction: column;
     align-items: center;
@@ -778,3 +782,202 @@ img { max-width: 100%; }
     text-align: center;
   }
 }
+
+/* Light brand theme: retain the existing layout while lifting the page onto white. */
+:root {
+  --gold: #8f6b10;
+  --gold-light: #e2b93b;
+  --black: #171715;
+  --dark: #ffffff;
+  --dark-2: #f7f6f2;
+  --dark-3: #eeece5;
+  --white: #1d1c19;
+  --grey: #66645e;
+}
+
+body {
+  background-color: #fff;
+  color: var(--white);
+}
+
+.navbar {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 3px 18px rgba(23, 23, 21, 0.08);
+}
+
+.nav-toggle span {
+  background: var(--white);
+}
+
+.hero {
+  background: radial-gradient(ellipse at top, #fbf6e9 0%, #fff 62%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A227' fill-opacity='0.045'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: max(2rem, calc((100vw - var(--max-w)) / 2));
+  bottom: 3.5rem;
+  width: 190px;
+  height: 127px;
+  background: url("branding/T%26D%20Transportation%20Services%20Logo.png") center / contain no-repeat;
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.btn-whatsapp {
+  color: #fff;
+}
+
+.service-card {
+  isolation: isolate;
+  border-color: rgba(23, 23, 21, 0.08);
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 0.8rem;
+  bottom: 0.55rem;
+  width: 100px;
+  height: 67px;
+  background: url("branding/T%26D%20Transportation%20Services%20Logo.png") center / contain no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.service-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.service-card:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+
+.why-us {
+  background: linear-gradient(180deg, #fff 0%, #f7f6f2 100%);
+}
+
+.why-us-brand-image {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  border: 1px solid #e8e3d7;
+  border-radius: 14px;
+  box-shadow: 0 14px 38px rgba(30, 25, 12, 0.12);
+}
+
+.contact-card {
+  border-color: rgba(23, 23, 21, 0.08);
+}
+
+.contact-brand-image {
+  display: block;
+  align-self: center;
+  width: 156px;
+  height: 156px;
+  object-fit: contain;
+  border: 1px solid #e8e3d7;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.contact-form {
+  border-color: rgba(23, 23, 21, 0.1);
+  box-shadow: 0 14px 38px rgba(23, 23, 21, 0.06);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border-color: rgba(23, 23, 21, 0.16);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(23, 23, 21, 0.46);
+}
+
+.form-group select option {
+  background: #fff;
+  color: var(--white);
+}
+
+.footer {
+  background: #f7f6f2;
+}
+
+.footer-logo {
+  display: block;
+  width: 98px;
+  height: 66px;
+  object-fit: contain;
+}
+
+.footer-copy {
+  color: rgba(23, 23, 21, 0.52);
+}
+
+@media (max-width: 700px) {
+  .hero::after {
+    right: 1rem;
+    bottom: 4.5rem;
+    width: 130px;
+    height: 87px;
+    opacity: 0.08;
+  }
+
+  .contact-brand-image {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+/* Cinematic hero: Bootstrap 5 grid with the existing brand typography. */
+html { scroll-padding-top: 125px; }
+.fleet-hero {
+  min-height: 700px;
+  min-height: min(850px, 100svh);
+  margin-top: 118px;
+  background: #101315;
+  text-align: left;
+  color: #fff;
+  isolation: isolate;
+}
+.fleet-hero::after { content: none; }
+.fleet-hero-picture { position: absolute; inset: 0; z-index: -2; }
+.fleet-hero-picture img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.fleet-hero .hero-bg-overlay {
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(7,11,14,.94) 0%, rgba(7,11,14,.83) 29%, rgba(7,11,14,.32) 60%, rgba(7,11,14,.08) 100%);
+}
+.fleet-hero .hero-content { padding-top: 90px; padding-bottom: 90px; }
+.fleet-eyebrow { color: #e2bf68; font-size: .7rem; font-weight: 700; letter-spacing: .14em; margin-bottom: 25px; }
+.fleet-hero .hero-title { font-size: clamp(2.5rem,4.2vw,3.9rem); line-height: 1.12; font-weight: 700; letter-spacing: -.045em; text-transform: none; margin-bottom: 24px; }
+.fleet-hero .hero-title span { color: #e2bf68; }
+.fleet-hero .hero-tagline { margin: 0 0 30px; max-width: 430px; color: #e2e3e4; font-size: 1rem; font-style: normal; line-height: 1.8; }
+.fleet-hero .hero-actions { justify-content: flex-start; align-items: stretch; gap: 12px; margin-bottom: 22px; }
+.fleet-hero .btn { text-transform: none; font-size: .85rem; letter-spacing: 0; min-height: 50px; justify-content: center; border-radius: 5px; }
+.fleet-primary { background: #d5a329; color: #16130b; border-color: #d5a329; }
+.fleet-primary:hover { background: #e2bf68; color: #16130b; }
+.fleet-secondary { background: rgba(10,14,17,.35); border-color: rgba(255,255,255,.65); color: #fff; }
+.fleet-secondary:hover { background: #fff; color: #141414; }
+.fleet-phone { font-size: .82rem; color: #d1d3d4; }
+.fleet-phone strong { color: #fff; margin-left: 5px; }
+.fleet-promise { border-top: 1px solid rgba(255,255,255,.22); padding-top: 22px; margin-top: 36px; font-size: .73rem; color: #d1d3d4; max-width: 400px; letter-spacing: .035em; }
+.fleet-hero a:focus-visible { outline: 3px solid #e2bf68; outline-offset: 5px; }
+@media (max-width: 767px) {
+  .fleet-hero { min-height: 760px; margin-top: 118px; align-items: flex-start; }
+  .fleet-hero .hero-content { padding-top: 55px; padding-bottom: 255px; }
+  .fleet-hero-picture img { object-position: 67% bottom; }
+  .fleet-hero .hero-bg-overlay { background: linear-gradient(180deg,rgba(7,11,14,.96) 0%,rgba(7,11,14,.85) 43%,rgba(7,11,14,.35) 72%,rgba(7,11,14,.12)); }
+  .fleet-hero .hero-title { font-size: clamp(2.25rem,8vw,3.2rem); }
+  .fleet-hero .hero-actions { flex-direction: row; flex-wrap: wrap; }
+  .fleet-hero .btn { flex: 1 1 175px; padding: .7rem 1rem; }
+  .fleet-promise { margin-top: 24px; }
+}
+@media (max-width: 700px) { .fleet-hero { margin-top: 95px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
