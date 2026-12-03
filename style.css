@@ -18,7 +18,7 @@ nav a:hover,nav a:focus-visible{color:#a87900}
 }
 
 .brand-name{font-weight:800;font-size:20px;letter-spacing:.01em}
-.hero-logo{position:absolute;top:140px;right:0;width:clamp(190px,23vw,310px);height:auto}
+.hero-logo{position:absolute;top:140px;right:0;width:clamp(190px,23vw,310px);height:auto;background:rgba(255,255,255,.9)}
 @media(max-width:760px){
   .brand-name{font-size:18px}
   .hero-logo{top:100px;bottom:auto;right:0;width:min(42vw,160px)}
