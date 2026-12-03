@@ -1,26 +1,21 @@
 # The Don Transportation Services
 
-## Run locally
+The website's booking enquiry form sends an email to `EMAIL_FROM_ADDRESS` through Foundermail SMTP. The visitor's email, when supplied, is used as Reply-To. A successful form submission means the SMTP server accepted the message; check the mailbox to confirm delivery.
 
-Use Node.js 20 or newer. Install dependencies and create a local environment file:
+## Dokploy Compose deployment
 
-```sh
-npm ci
-cp -n .env.example .env
-npm start
+Deploy `docker-compose.yml` and route traffic to the `web` service on port `80`. Add these variables to **this website's** Dokploy Compose environment:
+
+```env
+EMAIL_ADAPTER=smtp
+EMAIL_FROM_NAME=The Don Transportation Services
+EMAIL_FROM_ADDRESS=info@thedontransportationservices.co.za
+SMTP_HOST=smtp.foundermail.mx
+SMTP_PORT=587
+SMTP_USERNAME=info@thedontransportationservices.co.za
+SMTP_PASSWORD=<the Foundermail SMTP password>
 ```
 
-Fill in `SMTP_PASSWORD` in `.env`. The contact form sends formatted enquiries to `EMAIL_FROM_ADDRESS`. The customer's email is set as Reply-To when supplied.
+`SMTP_PASSWORD` is the only value in this example that must come from your Foundermail account. Dokploy variables for the separate Don Mail stack are not shared with the website stack. The password is passed only to the `api` container; the browser does not receive it.
 
-## Run with Docker Compose
-
-Compose reads SMTP settings from the local `.env` file at container runtime. The file is ignored by Git and excluded from the image build context.
-
-```sh
-cp -n .env.example .env
-# Fill in SMTP_PASSWORD in .env
-docker compose up -d --build
-docker compose port web 3000
-```
-
-Open the printed localhost port. Form submissions are delivered through the configured SMTP server; the website does not expose SMTP credentials to the browser.
+For a local check, copy `.env.example` to `.env`, fill in `SMTP_PASSWORD`, then run `docker compose up -d --build`. Open `http://localhost:8080` and submit a test enquiry.

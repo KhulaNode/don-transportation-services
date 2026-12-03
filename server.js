@@ -20,9 +20,11 @@ const mimeTypes = {
   '.webp': 'image/webp',
 };
 const serviceNames = {
-  goods: 'Goods Delivery',
-  parcel: 'Parcel Delivery',
-  other: 'Other',
+  'Airport Transfers': 'Airport Transfers',
+  'Daily Shuttle Services': 'Daily Shuttle Services',
+  'Long Distance Travel': 'Long Distance Travel',
+  'Parcel Delivery': 'Parcel Delivery',
+  'Door-to-Door Service': 'Door-to-Door Service',
 };
 
 function requiredEnv(name) {
@@ -31,29 +33,26 @@ function requiredEnv(name) {
   return value;
 }
 
-const emailAdapter = requiredEnv('EMAIL_ADAPTER');
-if (emailAdapter !== 'smtp') throw new Error('EMAIL_ADAPTER must be smtp');
-
-const fromAddress = requiredEnv('EMAIL_FROM_ADDRESS');
-const fromName = requiredEnv('EMAIL_FROM_NAME');
-const smtpPort = Number(requiredEnv('SMTP_PORT'));
-if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
-  throw new Error('SMTP_PORT must be a valid port number');
+function mailTransport() {
+  if (requiredEnv('EMAIL_ADAPTER') !== 'smtp') throw new Error('EMAIL_ADAPTER must be smtp');
+  const smtpPort = Number(requiredEnv('SMTP_PORT'));
+  if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
+    throw new Error('SMTP_PORT must be a valid port number');
+  }
+  return nodemailer.createTransport({
+    host: requiredEnv('SMTP_HOST'),
+    port: smtpPort,
+    secure: smtpPort === 465,
+    requireTLS: smtpPort === 587,
+    auth: {
+      user: requiredEnv('SMTP_USERNAME'),
+      pass: requiredEnv('SMTP_PASSWORD'),
+    },
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 30000,
+  });
 }
-
-const transporter = nodemailer.createTransport({
-  host: requiredEnv('SMTP_HOST'),
-  port: smtpPort,
-  secure: smtpPort === 465,
-  requireTLS: smtpPort === 587,
-  auth: {
-    user: requiredEnv('SMTP_USERNAME'),
-    pass: requiredEnv('SMTP_PASSWORD'),
-  },
-  connectionTimeout: 15000,
-  greetingTimeout: 15000,
-  socketTimeout: 30000,
-});
 
 class RequestError extends Error {
   constructor(status, message) {
@@ -107,13 +106,16 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function emailHtml({ name, phone, email, service, message }) {
+function emailHtml({ name, phone, email, service, pickup, destination, date, details }) {
   const rows = [
     ['Name', name],
     ['Phone', phone],
     ['Email', email || 'Not provided'],
     ['Service', service],
-    ['Message', message || 'No additional message provided'],
+    ['Pickup', pickup],
+    ['Destination', destination],
+    ['Travel date', date],
+    ['Passengers / parcel details', details || 'Not provided'],
   ];
 
   const tableRows = rows.map(([label, value]) => `
@@ -147,9 +149,12 @@ async function handleContact(req, res) {
     const name = clean(body.name, 120);
     const phone = clean(body.phone, 40);
     const email = clean(body.email, 254);
-    const serviceKey = clean(body.service, 30);
+    const serviceKey = clean(body.service, 60);
     const service = Object.hasOwn(serviceNames, serviceKey) ? serviceNames[serviceKey] : '';
-    const message = clean(body.message, 5000);
+    const pickup = clean(body.pickup, 200);
+    const destination = clean(body.destination, 200);
+    const date = clean(body.date, 10);
+    const details = clean(body.details, 1000);
 
     if (name.length < 2) throw new RequestError(400, 'Please enter your name.');
     if (!/^[+()\d.\s-]{7,40}$/.test(phone)) {
@@ -159,10 +164,15 @@ async function handleContact(req, res) {
       throw new RequestError(400, 'Please enter a valid email address.');
     }
     if (!service) throw new RequestError(400, 'Please select a service.');
+    if (!pickup || !destination) throw new RequestError(400, 'Please enter your pickup and destination.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
+      throw new RequestError(400, 'Please enter a valid travel date.');
+    }
 
     const subjectName = name.replace(/[\r\n]+/g, ' ');
-    await transporter.sendMail({
-      from: { name: fromName, address: fromAddress },
+    const fromAddress = requiredEnv('EMAIL_FROM_ADDRESS');
+    await mailTransport().sendMail({
+      from: { name: requiredEnv('EMAIL_FROM_NAME'), address: fromAddress },
       to: fromAddress,
       replyTo: email || undefined,
       subject: `Website enquiry: ${service} — ${subjectName}`,
@@ -173,11 +183,13 @@ async function handleContact(req, res) {
         `Phone: ${phone}`,
         `Email: ${email || 'Not provided'}`,
         `Service: ${service}`,
+        `Pickup: ${pickup}`,
+        `Destination: ${destination}`,
+        `Travel date: ${date}`,
+        `Passengers / parcel details: ${details || 'Not provided'}`,
         '',
-        'Message:',
-        message || 'No additional message provided.',
       ].join('\n'),
-      html: emailHtml({ name, phone, email, service, message }),
+      html: emailHtml({ name, phone, email, service, pickup, destination, date, details }),
     });
 
     json(res, 200, { ok: true, message: 'Your enquiry has been sent. The Don team will be in touch shortly.' });
