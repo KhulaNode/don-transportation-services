@@ -17,7 +17,7 @@ nav a:hover,nav a:focus-visible{color:#a87900}
   .hero-inner{margin-block:0;padding-top:110px;padding-bottom:120px}
 }
 
-.hero-logo{position:absolute;top:170px;right:0;width:clamp(210px,25vw,340px);height:auto;background:radial-gradient(ellipse closest-side at center,rgba(255,255,255,.4) 0 62%,rgba(255,255,255,0) 100%)}
+.hero-logo{position:absolute;top:170px;right:0;width:clamp(210px,25vw,340px);height:auto;background:radial-gradient(ellipse closest-side at 50% 58%,rgba(255,255,255,.4) 0 72%,rgba(255,255,255,0) 100%)}
 @media(max-width:760px){
   .hero-logo{top:80px;bottom:auto;right:0;width:min(46vw,178px)}
   .hero-copy h1{margin-top:55px}
