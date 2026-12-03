@@ -19,7 +19,7 @@ nav a:hover,nav a:focus-visible{color:#a87900}
 
 .hero-logo{position:absolute;top:170px;right:0;width:clamp(210px,25vw,340px);isolation:isolate}
 .hero-logo img{display:block;width:100%;height:auto}
-.hero-logo::before{content:"";position:absolute;inset:-10px -12px -24px;z-index:-1;background:radial-gradient(ellipse closest-side at center,rgba(255,255,255,.2) 0 74%,rgba(255,255,255,0) 100%)}
+.hero-logo::before{content:"";position:absolute;inset:-10px -12px -24px;z-index:-1;background:radial-gradient(ellipse closest-side at center,rgba(255,255,255,.25) 0 74%,rgba(255,255,255,0) 100%)}
 @media(max-width:760px){
   .hero-logo{top:80px;bottom:auto;right:0;width:min(46vw,178px)}
   .hero-copy h1{margin-top:55px}
