@@ -14,12 +14,12 @@ nav a:hover,nav a:focus-visible{color:#a87900}
   .brand-logo{width:106px;height:60px}
   .menu{color:#fff;border-color:#fff}
   nav{background:transparent;padding:12px 0}
-  .hero-inner{padding-top:260px;padding-bottom:120px}
+  .hero-inner{padding-top:110px;padding-bottom:120px}
 }
 
 .hero-logo{position:absolute;top:170px;right:0;width:clamp(190px,23vw,310px);height:auto;background:rgba(255,255,255,.4)}
 @media(max-width:760px){
-  .hero-logo{top:230px;bottom:auto;right:0;width:min(42vw,160px)}
+  .hero-logo{top:80px;bottom:auto;right:0;width:min(42vw,160px)}
   .hero-copy h1{margin-top:55px}
 }
 
@@ -28,4 +28,6 @@ nav a:hover,nav a:focus-visible{color:#a87900}
   .menu{margin-left:auto}
   .nav nav{margin-left:0}
   header:has(nav.open){background:linear-gradient(to bottom,#101114 76px,transparent 76px)}
+  header:has(nav.open) + main .hero-inner{padding-top:300px}
+  header:has(nav.open) + main .hero-logo{top:270px}
 }
