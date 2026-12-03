@@ -16,3 +16,10 @@ nav a:hover,nav a:focus-visible{color:#a87900}
   nav{background:#fff;padding:12px 0}
   .hero-inner{padding-top:125px}
 }
+
+.brand-name{font-weight:800;font-size:20px;letter-spacing:.01em}
+.hero-logo{position:absolute;top:140px;right:0;width:clamp(190px,23vw,310px);height:auto;padding:12px;background:rgba(255,255,255,.94);border-radius:8px}
+@media(max-width:760px){
+  .brand-name{font-size:18px}
+  .hero-logo{top:auto;bottom:65px;right:0;width:min(42vw,200px);padding:8px}
+}
