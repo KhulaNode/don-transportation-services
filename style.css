@@ -13,13 +13,19 @@ nav a:hover,nav a:focus-visible{color:#a87900}
   .nav{padding:7px 0;min-height:76px}
   .brand-logo{width:106px;height:60px}
   .menu{color:#fff;border-color:#fff}
-  nav{background:#101114;padding:12px 0}
-  .hero-inner{padding-top:260px;padding-bottom:180px}
+  nav{background:transparent;padding:12px 0}
+  .hero-inner{padding-top:260px;padding-bottom:120px}
 }
 
-.brand-name{font-weight:800;font-size:20px;letter-spacing:.01em}
-.hero-logo{position:absolute;top:140px;right:0;width:clamp(190px,23vw,310px);height:auto;background:rgba(255,255,255,.5)}
+.hero-logo{position:absolute;top:170px;right:0;width:clamp(190px,23vw,310px);height:auto;background:rgba(255,255,255,.4)}
 @media(max-width:760px){
-  .brand-name{font-size:18px}
-  .hero-logo{top:100px;bottom:auto;right:0;width:min(42vw,160px)}
+  .hero-logo{top:230px;bottom:auto;right:0;width:min(42vw,160px)}
+  .hero-copy h1{margin-top:55px}
+}
+
+.nav nav{margin-left:auto}
+@media(max-width:760px){
+  .menu{margin-left:auto}
+  .nav nav{margin-left:0}
+  header:has(nav.open){background:linear-gradient(to bottom,#101114 76px,transparent 76px)}
 }
