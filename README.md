@@ -1,6 +1,6 @@
 # The Don Transportation Services
 
-The website's booking enquiry form sends an email to `EMAIL_FROM_ADDRESS` through Foundermail SMTP. The visitor's email, when supplied, is used as Reply-To. A successful form submission means the SMTP server accepted the message; check the mailbox to confirm delivery.
+The website's contact enquiry form collects a name, phone number, optional email address, service category, and message. It sends an email to `EMAIL_FROM_ADDRESS` through Foundermail SMTP. The visitor's email, when supplied, is used as Reply-To. A successful form submission means the SMTP server accepted the message; check the mailbox to confirm delivery. Booking buttons currently show a coming-soon message until the Cooler Sync booking URL is ready.
 
 ## Dokploy Compose deployment
 

@@ -19,7 +19,7 @@ const mimeTypes = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
 };
-const serviceNames = {
+const enquiryCategories = {
   'Airport Transfers': 'Airport Transfers',
   'Daily Shuttle Services': 'Daily Shuttle Services',
   'Long Distance Travel': 'Long Distance Travel',
@@ -106,16 +106,13 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function emailHtml({ name, phone, email, service, pickup, destination, date, details }) {
+function emailHtml({ name, phone, email, category, message }) {
   const rows = [
     ['Name', name],
     ['Phone', phone],
     ['Email', email || 'Not provided'],
-    ['Service', service],
-    ['Pickup', pickup],
-    ['Destination', destination],
-    ['Travel date', date],
-    ['Passengers / parcel details', details || 'Not provided'],
+    ['Category', category],
+    ['Message', message],
   ];
 
   const tableRows = rows.map(([label, value]) => `
@@ -149,12 +146,9 @@ async function handleContact(req, res) {
     const name = clean(body.name, 120);
     const phone = clean(body.phone, 40);
     const email = clean(body.email, 254);
-    const serviceKey = clean(body.service, 60);
-    const service = Object.hasOwn(serviceNames, serviceKey) ? serviceNames[serviceKey] : '';
-    const pickup = clean(body.pickup, 200);
-    const destination = clean(body.destination, 200);
-    const date = clean(body.date, 10);
-    const details = clean(body.details, 1000);
+    const categoryKey = clean(body.category, 60);
+    const category = Object.hasOwn(enquiryCategories, categoryKey) ? enquiryCategories[categoryKey] : '';
+    const message = clean(body.message, 3000);
 
     if (name.length < 2) throw new RequestError(400, 'Please enter your name.');
     if (!/^[+()\d.\s-]{7,40}$/.test(phone)) {
@@ -163,11 +157,8 @@ async function handleContact(req, res) {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       throw new RequestError(400, 'Please enter a valid email address.');
     }
-    if (!service) throw new RequestError(400, 'Please select a service.');
-    if (!pickup || !destination) throw new RequestError(400, 'Please enter your pickup and destination.');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
-      throw new RequestError(400, 'Please enter a valid travel date.');
-    }
+    if (!category) throw new RequestError(400, 'Please choose an enquiry category.');
+    if (message.length < 10) throw new RequestError(400, 'Please tell us a little more about your enquiry.');
 
     const subjectName = name.replace(/[\r\n]+/g, ' ');
     const fromAddress = requiredEnv('EMAIL_FROM_ADDRESS');
@@ -175,21 +166,19 @@ async function handleContact(req, res) {
       from: { name: requiredEnv('EMAIL_FROM_NAME'), address: fromAddress },
       to: fromAddress,
       replyTo: email || undefined,
-      subject: `Website enquiry: ${service} — ${subjectName}`,
+      subject: `Website enquiry: ${category} — ${subjectName}`,
       text: [
         'New website enquiry for The Don Transportation Services',
         '',
         `Name: ${name}`,
         `Phone: ${phone}`,
         `Email: ${email || 'Not provided'}`,
-        `Service: ${service}`,
-        `Pickup: ${pickup}`,
-        `Destination: ${destination}`,
-        `Travel date: ${date}`,
-        `Passengers / parcel details: ${details || 'Not provided'}`,
+        `Category: ${category}`,
         '',
+        'Message:',
+        message,
       ].join('\n'),
-      html: emailHtml({ name, phone, email, service, pickup, destination, date, details }),
+      html: emailHtml({ name, phone, email, category, message }),
     });
 
     json(res, 200, { ok: true, message: 'Your enquiry has been sent. The Don team will be in touch shortly.' });
