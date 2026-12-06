@@ -34,3 +34,9 @@ nav a:hover,nav a:focus-visible{color:#a87900}
 }
 
 .enquiries textarea{width:100%;min-width:0;border:1px solid #ccc;border-radius:6px;padding:10px;background:white;font:inherit;resize:vertical}.enquiries textarea:focus-visible{outline:3px solid #c88a00;outline-offset:4px}.form-notice{border-left:3px solid var(--gold);padding:10px 14px;background:#ffffff12}.enquiries #booking-status{color:var(--gold);font-weight:700}.enquiries a:not(.btn){text-decoration:underline;text-underline-offset:3px}#form-status[hidden],#booking-status[hidden]{display:none}
+
+/* The enquiry copy sits over a dark vehicle photo. Keep it light for contrast. */
+.enquiries{color:#fff}
+.enquiries h2,.enquiries p,.enquiries a:not(.btn){color:#f1f1f2}
+.enquiries h2 em,.enquiries .kicker,.enquiries #booking-status{color:var(--gold)}
+.enquiries form{color:var(--ink)}
