@@ -204,6 +204,7 @@ function serveStatic(req, res) {
 
   let filePath;
   if (pathname === '/' || pathname === '/index.html') filePath = path.join(root, 'index.html');
+  else if (['/terms-of-service', '/privacy-policy', '/acceptable-use-policy'].includes(pathname)) filePath = path.join(root, `${pathname.slice(1)}.html`);
   else if (['/style.css', '/main.js', '/terms-of-service.html', '/privacy-policy.html', '/acceptable-use-policy.html'].includes(pathname)) filePath = path.join(root, pathname.slice(1));
   else if (pathname.startsWith('/branding/')) {
     filePath = path.resolve(root, pathname.slice(1));
