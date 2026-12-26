@@ -8,7 +8,7 @@
         content="The Don Transportation Services — shuttle services, airport transfers, long-distance travel and parcel delivery from Limpopo.">
     <title>The Don Transportation Services | Contact us</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261226-legal2">
     <script defer src="app.js"></script>
 </head>
 
@@ -16,8 +16,7 @@
     <header>
         <div class="wrap nav"><button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
             <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#routes">Routes & Prices</a><a
-                    href="#about">Why Us</a><a href="#enquiries">Contact</a><a href="#enquiries"
-                    class="booking-placeholder">Bookings</a></nav><a class="btn gold call" href="tel:+27617953186">Call
+                    href="#about">Why Us</a><a href="#enquiries">Contact</a></nav><a class="btn gold call" href="tel:+27617953186">Call
                 Now</a>
         </div>
     </header>
@@ -28,8 +27,7 @@
                 <div class="hero-copy"><span class="eyebrow">EST 2024</span>
                     <h1>THE DON <em>TRANSPORTATION</em><span>SERVICES (PTY) LTD</span></h1>
                     <p class="tagline">“Prestigious service delivery at its best”</p>
-                    <div class="actions"><button class="btn gold booking-placeholder" type="button">Book a
-                            ride</button><a class="btn whatsapp" href="https://wa.me/27617953186">WhatsApp Us</a></div>
+                    <div class="actions"><a class="btn gold" href="#enquiries">Arrange a ride</a><a class="btn whatsapp" href="https://wa.me/27617953186">WhatsApp Us</a></div>
                 </div>
             </div>
         </section>
@@ -61,21 +59,27 @@
                 <div class="routes">
                     <article>
                         <h3>Polokwane / Mokopane → Pretoria</h3><strong>From R500</strong>
-                        <p>Pretoria CBD, Menlyn, Brooklyn, Hatfield and more.</p><a href="#enquiries"
-                            class="booking-placeholder">Book this route</a>
+                        <p>Pretoria CBD, Menlyn, Brooklyn, Hatfield and more.</p><a href="#enquiries">Enquire about this route</a>
                     </article>
                     <article>
                         <h3>Polokwane / Mokopane → Johannesburg</h3><strong>From R550</strong>
-                        <p>Midrand, Sandton, Johannesburg CBD and surrounding areas.</p><a href="#enquiries"
-                            class="booking-placeholder">Book this route</a>
+                        <p>Midrand, Sandton, Johannesburg CBD and surrounding areas.</p><a href="#enquiries">Enquire about this route</a>
                     </article>
                     <article>
                         <h3>Tzaneen → Gauteng</h3><strong>From R1,000 pp</strong>
-                        <p>Pretoria and Johannesburg routes.</p><a href="#enquiries" class="booking-placeholder">Book
-                            this route</a>
+                        <p>Pretoria and Johannesburg routes.</p><a href="#enquiries">Enquire about this route</a>
                     </article>
                 </div>
                 <p class="fine">Prices subject to change. Terms and conditions apply.</p>
+            </div>
+        </section>
+        <section id="bookings" class="section booking">
+            <div class="wrap">
+                <p class="kicker">BOOK ONLINE</p>
+                <h2>Book your service</h2>
+                <p>Choose your service and an available time below. For a custom request, <a href="#enquiries">send us an enquiry</a>.</p>
+                <div class="booking-calendar" data-booking-embed data-username="the-don-transportation-service"></div>
+                <p class="booking-fallback">Calendar not showing? <a href="https://bookings.thedontransportationservices.co.za/the-don-transportation-service">Open the booking page</a>.</p>
             </div>
         </section>
         <section id="enquiries" class="section enquiries">
@@ -84,11 +88,7 @@
                     <p class="kicker">GET IN TOUCH</p>
                     <h2>How can we <em>help?</em></h2>
                     <p>Tell us what you are interested in and our team will get back to you.</p>
-                    <p class="form-notice"><strong>This is not a booking form.</strong> Online bookings will be handled
-                        separately through KhulaSync.</p><button class="btn gold booking-placeholder" type="button">Go
-                        to bookings</button>
-                    <p id="booking-status" role="status" aria-live="polite" hidden>Online bookings are coming soon. For
-                        now, please call or WhatsApp us.</p>
+                    <p class="form-notice"><strong>This is an enquiry form.</strong> For bookings, use the booking form above.</p>
                     <p>Need to arrange travel now? <a href="tel:+27617953186">Call 061 795 3186</a> or <a
                             href="https://wa.me/27617953186">WhatsApp us</a>.</p>
                 </div>
@@ -120,9 +120,11 @@
                     href="mailto:info@thedontransportationservices.co.za">info@thedontransportationservices.co.za</a><br><a
                     href="https://wa.me/27617953186">WhatsApp us</a></div>
         </div>
+        <div class="wrap legal-links"><a href="/terms-of-service.html">Terms of Service</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/acceptable-use-policy.html">Acceptable Use Policy</a></div>
         <div class="wrap copyright"><span>© <span id="year"></span> The Don Transportation Services (Pty)
                 Ltd.</span><span>Developed and maintained by <a href="https://khulanode.com/">KhulaNode</a></span></div>
     </footer>
+    <script src="https://bookings.thedontransportationservices.co.za/embed.js" async></script>
 </body>
 
 </html>
